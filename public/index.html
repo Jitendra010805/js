@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My JS Project</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello! Welcome to my website 🙂</h1>
+
+    <script>
+        // Notify backend that website is opened
+        fetch('/track')
+            .then(response => {
+                if (response.ok) {
+                    console.log('Visitor tracked successfully');
+                } else {
+                    console.error('Failed to track visitor', response.status);
+                }
+            })
+            .catch(err => console.error('Error tracking visitor:', err));
+    </script>
+</body>
+</html>
